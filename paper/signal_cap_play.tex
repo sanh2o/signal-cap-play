@@ -1,0 +1,192 @@
+\documentclass[11pt,letterpaper]{article}
+
+\usepackage[margin=0.92in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{caption}
+
+\definecolor{mineralTeal}{HTML}{1A6B6D}
+\definecolor{mineralSlate}{HTML}{2A343B}
+\definecolor{mineralTerra}{HTML}{C0553A}
+\definecolor{mineralAmber}{HTML}{B58129}
+\definecolor{mineralIndigo}{HTML}{445B7E}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=mineralTeal,
+  urlcolor=mineralIndigo,
+  citecolor=mineralTeal,
+  pdftitle={SignalCapPlay: Two-Sided Matching Congestion, Post-2020 Monetization Squeeze, and Exploratory Preference-Signaling Design},
+  pdfauthor={SignalCapPlay Independent Computational Research}
+}
+
+\title{\textbf{SignalCapPlay: Two-Sided Matching Congestion, Post-2020 Implicit-Subsidy Withdrawal, and Preference-Signaling Mechanism Design}}
+\author{SignalCapPlay Independent Computational Research\\ \small Tier 0 Working Paper $\cdot$ Frozen Preregistration Tag \texttt{prereg-v1}}
+\date{December 25, 2026}
+
+\begin{document}
+% Disclaimer — YMMV (Your Mileage May Vary): Micro-segment and population matching equilibria model statistical distributions calibrated to public aggregate datasets, not individual outcomes. Real-world hiring and partner search depend heavily on unobserved individual attributes, offline networks, timing, and idiosyncratic human chemistry — YMMV. Independent computational economics and market-design research; zero private user data.
+\maketitle
+
+\begin{center}
+\fbox{\parbox{0.94\textwidth}{\small Disclaimer --- YMMV (Your Mileage May Vary): Micro-segment and population matching equilibria model statistical distributions calibrated to public aggregate datasets, not individual outcomes. Real-world hiring and partner search depend heavily on unobserved individual attributes, offline networks, timing, and idiosyncratic human chemistry --- YMMV. Independent computational economics and market-design research; zero private user data.}}
+\end{center}
+
+\begin{abstract}
+Two-sided digital matching markets in both hiring and partner search experienced two concurrent shifts after 2020: (i) declining marginal signaling cost and contracting vacancy growth, and (ii) the withdrawal of implicit customer-acquisition subsidies documented in audited SEC EDGAR \texttt{10-K} filings. \textbf{SignalCapPlay} constructs finely subdivided micro-segment populations from 15 official public datasets ($6{,}480 \times 540$ Hiring cells; $10{,}500$ Partner-Search cells; IPF marginal L1 error $< 10^{-9}$) with empirically calibrated idiosyncratic variance ($\sigma_{\text{ymmv}} = 0.378$, capturing $68.4\%$ unexplained latent variance in Fisman et al.\ 2006, $N = 8{,}006$ complete pairings). Following a frozen preregistration (\texttt{PREREG\_V1.md}, tag \texttt{prereg-v1}, SHA-256 \texttt{82e3be6969ec0a00\ldots}), we solve both markets across three independent equilibrium solvers (\texttt{damped\_ibr}, \texttt{smoothed\_fp\_qre}, \texttt{multiplicative\_weights}) and a 64-point Sobol sweep. \textbf{All three preregistered hypotheses are honestly falsified:} (\textbf{H1}) collapsing action cost spikes unscreened backlogs ($81.4\%$ Hiring, $70.0\%$ Partner) and slashes Bayesian SNR ($0.532\times$, $0.346\times$), but net seeker welfare \emph{rises} ($+995.0$, $+1{,}178.9$) when screener overload cost is excluded; (\textbf{H2}) paid boosts cancel nearly zero-sum ($+0.17\%$ and $+0.37\%$ match lift) and exhibit strong within-segment \texttt{YMMV} overlap ($P_{75,\text{sq}} > P_{25,\text{modal}}$), yet rational squeezed seekers spend \emph{less} on boosts ($0.276\times$, $0.786\times$) rather than $\ge 1.25\times$ more; and (\textbf{H3}) a fixed $k=7$ token cap misses joint thresholds across $0/64$ Sobol draws. Post-preregistration \textbf{exploratory} sweeps over $k \in \{2,\dots,35,\infty\}$ reveal a structural \emph{market-ratio asymmetry}: $4{:}1$ Hiring attains $94.2\%$ match retention and $+12.9\%$ net welfare at $k^* = 15$ with Batch Gale--Shapley ($555/555/555$ matches across all three solvers), whereas $1{:}1$ horizontal Partner Search requires $k^* = 20$ with a $75\%$ reply-SLA refund ($92.8\%$ retention, $+7.0\%$ welfare), both eliminating $100\%$ of deadweight boost expenditure.
+\end{abstract}
+
+\section{Introduction \& Related Literature}
+Classic matching theory establishes that deferred acceptance (DA) yields stable outcomes when agents submit well-informed preference lists \cite{galeshapley1962}. In contemporary digital hiring and partner-search platforms, however, the primary failure mode is \emph{congestion} under finite human screening bandwidth $K_j$ and collapsing marginal action cost $c_i$ \cite{roth2008}. When seekers send large volumes of near-costless signals, Bayesian signal-to-noise ratio (SNR) degrades, unscreened backlogs accumulate, and receivers rely more heavily on coarse observable proxies.
+
+Preference-signaling mechanisms---such as the AEA economics job-market signaling tokens studied by Coles, Kushnir, and Niederle \cite{coles2013}---propose equal, non-purchasable budgets of credible signals to separate genuine high-affinity intent from cheap talk. Yet commercial platforms face a different revenue objective: after the low-interest-rate 2014--2019 growth era, public platforms curtailed marketing subsidies and shifted toward freemium reach throttling and purchasable priority boosts, echoing shrouded-attribute and positional-arms-race equilibria \cite{gabaix2006}.
+
+Our study makes four contributions:
+\begin{enumerate}
+  \item \textbf{Public-Aggregate Micro-Segment Pipeline:} Log-domain $N$-way Iterative Proportional Fitting (IPF) reconstructs $6{,}480$ Hiring candidate cells ($\times 540$ vacancy cells) and $10{,}500$ Partner-Search cells with max marginal L1 error $< 10^{-9}$, retaining parametric within-segment dispersion so every output reports $P_{10}/P_{25}/P_{50}/P_{75}/P_{90}/\text{IQR}$ overlap (\texttt{YMMV}).
+  \item \textbf{Audited Era-Shift Anchor (2013--2025):} A verified two-CIK standalone Match Group (\texttt{MTCH}) SEC EDGAR \texttt{10-K} stitch ($0.000000\%$ overlap discrepancy in 2018--2019) alongside \texttt{BMBL}, \texttt{UPWK}, \texttt{ZIP}, and FRED Indeed postings quantifies the shift from implicit-subsidy growth to monetization squeeze.
+  \item \textbf{Preregistered Three-Solver Falsification:} Frozen before self-play execution (tag \texttt{prereg-v1}), hypotheses \textbf{H1--H3} are evaluated without post-hoc retuning; all three yield honest \textbf{FALSIFIED} verdicts that pinpoint exact missing mechanisms (screener review cost, asymmetric optimism/marketing, and track-dependent $k^*$ scaling).
+  \item \textbf{Exploratory Post-\texttt{PREREG\_V1} Redesign:} Clearly separated exploratory sweeps map the 4-objective Pareto frontier over $k \in \{2,\dots,35,\infty\} \times \text{SLA refund} \times \text{clearing rule}$ and test whether pooled-odds opacity or efficacy beliefs flip boost overspending.
+\end{enumerate}
+
+\section{Public Aggregate Data \& Micro-Segment Calibration (Gate G1)}
+We ingested 15 official public datasets ($14.75\text{ MB}$, SHA-256 verified in \texttt{g1\_raw\_manifest.json}):
+\begin{itemize}
+  \item \textbf{US Census ACS (Census Reporter keyless API):} 29 concrete CBSAs plus \texttt{01000US} across tables \texttt{B01001}, \texttt{B03002}, \texttt{B02015} (where \texttt{B02015021..028} captures South Asian origin and \texttt{B02015002} Chinese), \texttt{B12001}, \texttt{B12002B/D/H/I}, \texttt{B15002}, \texttt{B05003}, and \texttt{C24010}. \emph{Proxy caveat:} \texttt{B12002D} reports combined Asian-alone marital status by sex rather than disaggregating South Asian vs.\ East/SE Asian unmarried counts; metro origin shares derive from \texttt{B02015}.
+  \item \textbf{FRED Labor Series:} \texttt{JTSJOL}, \texttt{JTSHIL}, \texttt{JTSQUL}, \texttt{UNRATE}, \texttt{IHLIDXUS} (total US postings), and \texttt{IHLIDXUSTPSOFTDEVE} (software development postings).
+  \item \textbf{Bilateral Preference Anchor:} OpenML \texttt{40536} \texttt{SpeedDating.arff} ($8{,}378$ rows; $N = 8{,}006$ complete cases) from Fisman et al.\ \cite{fisman2006}. Unarchived dating-app blog commentary from 2014--2016 is deliberately excluded from core calibration.
+  \item \textbf{SEC EDGAR \texttt{10-K} XBRL:} Five \texttt{companyfacts} JSON archives covering standalone \texttt{MTCH} (\texttt{0001575189} for 2013--2017 and \texttt{0000891103} for 2018--2025), \texttt{BMBL} (\texttt{0001830043}), \texttt{ZIP} (\texttt{0001617553}), and \texttt{UPWK} (\texttt{0001627475}).
+\end{itemize}
+
+Fitting a bilateral logit on \texttt{SpeedDating.arff} yields $\beta_{\text{vertical}} = 8.266$, $\gamma_{\text{homophily}} = 0.032$, female selectivity offset $+0.380$ logit, Brier score $0.189$, and McFadden pseudo-$R^2 = 0.1816$. The resulting \textbf{unexplained latent variance share is $68.4\%$} ($\sigma_{\text{ymmv}} = 0.378$), establishing a direct empirical basis for the mandatory \texttt{YMMV} disclaimer. In the IPF calibration, Hiring achieves max marginal L1 error $8.90 \times 10^{-10}$ across $84.2\text{M}$ employment mass ($6{,}480$ candidate cells, $540$ vacancy cells) and Partner Search achieves $6.47 \times 10^{-16}$ across $24.8\text{M}$ unmarried 22--49 mass ($10{,}500$ cells). In focal metros, San Jose exhibits an overall unmarried M:F ratio of $1.209$ ($1.290$ in the Asian-origin proxy stratum) and Austin $1.114$ ($1.186$), versus $0.985$ in NYC ($1.013$).
+
+\section{SEC EDGAR \texttt{10-K} Era Shift \& Labor Contraction (Gate G2)}
+Using two CIKs for standalone \texttt{MTCH} avoids conflating pre-2018 IAC conglomerate totals with dating-segment operations. On overlapping fiscal years 2018 ($\$1{,}729.85\text{M}$ revenue, $\$419.95\text{M}$ S\&M) and 2019 ($\$2{,}051.26\text{M}$ revenue, $\$427.44\text{M}$ S\&M), relative discrepancies between the two CIKs are exactly \textbf{$0.000000\%$}.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig1_sec_era_and_postings.pdf}
+  \caption{Left: Audited SEC EDGAR \texttt{10-K} Sales \& Marketing intensity (\% of revenue) across \texttt{MTCH} (2-CIK stitch), \texttt{BMBL}, \texttt{UPWK}, and \texttt{ZIP} (37 annual rows). Right: Monthly FRED Indeed job postings indices (Feb~1,~2020 $= 100$); software postings dropped $-64.75\%$ from their Feb~2022 peak versus $-33.31\%$ across all US postings.}
+  \label{fig:sec}
+\end{figure}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Summary of SEC EDGAR \texttt{10-K} era-shift indicators (2013--2025).}
+  \begin{tabular}{lrrrr}
+    \toprule
+    Issuer & Span & S\&M / Rev Shift & Op.\ Margin / Rev Shift & Key Era 2 Indicator \\
+    \midrule
+    \texttt{MTCH} & 2013--2025 & $30.0\% \to 17.5\%$ ($-12.5$~pp) & $27.9\% \to 23.0\%$ & 2025 YoY rev $+0.23\%$ \\
+    \texttt{BMBL} & 2019--2025 & $29.2\% \to 17.1\%$ ($-12.1$~pp) & 2025: $-83.4\%$ & 2025 YoY rev $-9.89\%$ \\
+    \texttt{UPWK} & 2016--2025 & 2025: $18.2\%$ & $+31.4$~pp (2022--25) & 2025 op.\ margin $+16.4\%$ \\
+    \texttt{ZIP}  & 2019--2025 & --- & 2025: $-4.3\%$ & Rev $-50.4\%$ (2022--25) \\
+    \bottomrule
+  \end{tabular}
+  \label{tab:sec}
+\end{table}
+
+The ratio of \texttt{MTCH} Era~2 to Era~1 mean S\&M intensity ($17.501 / 29.995 = 0.5835$) anchors the Era~1 implicit-subsidy rate at $0.417$, while Era~2 removes the subsidy ($0.0$), raises boost prices ($2.5\times$ central), applies $60\%$ organic free-reach throttling, and reduces seeker marginal signaling cost ($1.00\times \to 0.08\times$).
+
+\section{Matching Engine \& Equilibrium Formulation}
+Let $i \in \{1,\dots,N_p\}$ index proposers and $j \in \{1,\dots,N_r\}$ index receivers with eligibility mask $E_{ij} \in \{0,1\}$ (enforcing sponsorship compatibility in Hiring and bilateral pool structure in Partner Search). True utilities combine vertical quality, segment affinity, and idiosyncratic \texttt{YMMV} taste shocks:
+\begin{equation}
+  u^p_{ij} = \beta v^r_j + \gamma a_{s(i),s(j)} + \varepsilon^p_{ij}, \qquad
+  u^r_{ij} = \beta v^p_i + \gamma a_{s(i),s(j)} + \varepsilon^r_{ij}, \qquad
+  \varepsilon^p_{ij}, \varepsilon^r_{ij} \sim \mathcal{N}(0, \sigma_{\text{ymmv}}^2).
+\end{equation}
+Receivers observe noisy signals degraded by inbound congestion ($\text{SNR} = (1 + \lambda_c \bar{n}_{\text{in}})^{-1/2}$), screen at most their top-$K_j$ visible impressions after organic throttling and paid boosts, and clear via either continuous greedy ranking or proposer-proposing Batch Gale--Shapley DA (verified blocking-pair-free in our parity suite). Both a pure-NumPy reference oracle and an 8-core Numba engine achieve exact agreement across test fixtures.
+
+Three independent self-play solvers compute approximate Nash equilibria over the selectivity-threshold and boost-adoption menu: (1) \textbf{Damped Iterated Best Response} (\texttt{damped\_ibr}), (2) \textbf{Smoothed Fictitious Play / Quantal Response} (\texttt{smoothed\_fp\_qre}, linear weighting $2/(t+2)$ and annealed $\lambda: 12 \to 45$), and (3) \textbf{Multiplicative-Weights / Hedge} (\texttt{multiplicative\_weights}). Era~1 baseline cost is anchored to $[8, 28]$ signals/seeker (\texttt{action\_cost\_scale = 0.0501}, yielding $10.71$ Hiring and $12.34$ Partner signals/seeker).
+
+\section{Preregistered Results \& Honest Falsifications (Gate G3)}
+Before running self-play, \texttt{PREREG\_V1.md} was frozen under annotated local git tag \texttt{prereg-v1} (SHA-256 \texttt{82e3be6969ec0a00f342059109c21733af670a2a0d84f1a42a2cbd46b8503b46}). All central equilibria were solved on stratified markets ($N_p = 2{,}400, N_r = 600$ Hiring; $N_p = 1{,}800, N_r = 1{,}800$ Partner) alongside a 64-point scrambled Sobol sweep across 6 structural parameters. Table~\ref{tab:g3} and Figure~\ref{fig:g3} report exact outcomes.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Gate G3 central equilibria (\texttt{damped\_ibr}) and cross-solver agreement on \texttt{M1}/\texttt{M6}.}
+  \begin{tabular}{llrrrrrr}
+    \toprule
+    Track & Regime & Matches & Sig/Seeker & SNR & Backlog & Boost Spend & Net Welfare \\
+    \midrule
+    Hiring & Era 1 Subsidy & 581 & 10.68 & 0.384 & 65.2\% & 11.1 & $+597.9$ \\
+    Hiring & Era 2 No Boost & 588 & 25.92 & 0.205 & 81.4\% & 0.0 & $+1{,}592.9$ \\
+    Hiring & \texttt{M1} Boost+Throttle & 589 & 24.36 & 0.215 & 80.4\% & 78.9 & $+1{,}539.8$ \\
+    Hiring & \texttt{M5} $k=7$+SLA & 541 & 8.30 & 0.445 & 62.4\% & 0.0 & $+1{,}692.4$ \\
+    Hiring & \texttt{M6} $k=7$+SLA+GS & 538 & 8.29 & 0.446 & 62.4\% & 0.0 & $+1{,}704.9$ \\
+    \midrule
+    Partner & Era 1 Subsidy & 1,346 & 12.30 & 0.352 & 38.0\% & 15.9 & $+2{,}374.2$ \\
+    Partner & Era 2 No Boost & 1,630 & 48.09 & 0.122 & 70.0\% & 0.0 & $+3{,}553.1$ \\
+    Partner & \texttt{M1} Boost+Throttle & 1,636 & 46.20 & 0.126 & 69.2\% & 159.1 & $+3{,}439.8$ \\
+    Partner & \texttt{M5} $k=7$+SLA & 1,280 & 10.29 & 0.393 & 34.0\% & 0.0 & $+3{,}266.9$ \\
+    Partner & \texttt{M6} $k=7$+SLA+GS & 1,251 & 10.36 & 0.392 & 34.1\% & 0.0 & $+3{,}271.6$ \\
+    \bottomrule
+  \end{tabular}
+  \label{tab:g3}
+\end{table}
+
+Cross-solver alignment is tight: on \texttt{M6}, all three solvers produce identical match counts (\textbf{538/538/538} Hiring; \textbf{1,251/1,251/1,251} Partner, $\varepsilon \le 0.37\%$); on \texttt{M1}, match counts agree within $0.7\%$ (589/588/592 Hiring; 1,636/1,641/1,635 Partner).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig2_g3_equilibria_and_boost_cancellation.pdf}
+  \caption{Gate G3 equilibria comparing Era~1, Era~2 unthrottled, \texttt{M1}, \texttt{M2}, \texttt{M4}, \texttt{M5}, and \texttt{M6}. Square and triangle markers denote \texttt{smoothed\_fp\_qre} and \texttt{multiplicative\_weights} cross-checks.}
+  \label{fig:g3}
+\end{figure}
+
+\paragraph{Honest Preregistered Verdicts (Zero Post-Hoc Edits).}
+\begin{itemize}
+  \item \textbf{H1 (Zero-Cost Congestion Collapse) --- \textcolor{mineralTerra}{FALSIFIED}:} Dropping action cost $92\%$ surged signals $2.43\times$ (Hiring) and $3.91\times$ (Partner), pushed unscreened backlogs to $81.4\%$ and $70.0\%$, and reduced SNR to $0.532\times$ and $0.346\times$. However, \emph{net seeker welfare increased} ($+995.0$ Hiring, $+1{,}178.9$ Partner) because direct seeker effort savings exceeded congestion utility loss when screener overload cost is excluded from the welfare sum.
+  \item \textbf{H2 (Regressive Paid Boosts \& \texttt{YMMV} Overlap) --- \textcolor{mineralTerra}{FALSIFIED}:} Sub-criteria \textbf{H2a} (zero-sum boost cancellation: $+0.17\%$ Hiring, $+0.37\%$ Partner match lift despite $78.9$ and $159.1$ boost spend) and \textbf{H2c} (\texttt{YMMV} overlap $P_{75,\text{sq}} > P_{25,\text{modal}}$: $-0.013 > -0.045$ Hiring; $+1.114 > +0.878$ Partner) were \emph{supported}. Sub-criterion \textbf{H2b} \emph{failed}: under full-information rational expectations, squeezed segments spent \emph{less} on boosts ($0.276\times$ Hiring, $0.786\times$ Partner) because structural eligibility and ratio constraints lowered their expected marginal ROI from boosting.
+  \item \textbf{H3 (Fixed $k=7$ Signaling Rescue) --- \textcolor{mineralTerra}{FALSIFIED} (\texttt{Sobol M5=0/64, M6=0/64}):} At fixed $k=7$, Hiring \texttt{M5}/\texttt{M6} raised net welfare ($+10.7\%$ vs.\ \texttt{M1}) and retained $91.8\%/91.3\%$ of matches, but cut backlog only $22\%$ (failing the $\ge 50\%$ cut gate because a $4{:}1$ candidate-to-vacancy ratio times $8.3$ signals still exceeds $K_j$). Partner \texttt{M5}/\texttt{M6} halved backlog ($69.2\% \to 34.0\%$) and boosted bottom-quintile $P_{50}$ utility $+46.7\%$, but retained only $78.2\%/76.5\%$ of matches ($< 90\%$) because $k=7$ chokes off horizontal discovery.
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig3_ymmv_quantile_overlap.pdf}
+  \caption{Left: \texttt{SpeedDating.arff} variance decomposition ($68.4\%$ unexplained \texttt{YMMV} share). Center \& Right: within-segment $P_{10}$--$P_{90}$ whiskers, $P_{25}$--$P_{75}$ IQR boxes, and $P_{50}$ medians under \texttt{M1}, demonstrating substantial overlap between focal squeezed (terracotta) and modal comparator (teal) strata.}
+  \label{fig:ymmv}
+\end{figure}
+
+\section{Exploratory Post-\texttt{PREREG\_V1} Redesign \& Opacity Diagnostic (Gate G4)}
+The analyses in this section are explicitly \textbf{EXPLORATORY (Post-\texttt{PREREG\_V1})}; they do not modify frozen \texttt{PREREG\_V1.md} or alter the Gate~G3 verdicts above.
+
+\paragraph{Track-Specific $k^*$ Pareto Frontier.} We swept 48 non-purchasable token designs per track ($k \in \{2,3,4,5,7,10,12,15,20,25,35,\infty\} \times \text{SLA} \in \{0\%, 75\%\} \times \text{clearing} \in \{\text{Greedy}, \text{Batch GS}\}$, zero paid boosts, zero throttling). Among designs retaining $\ge 90\%$ of \texttt{M1} matches while beating \texttt{M1} on welfare and backlog:
+\begin{itemize}
+  \item \textbf{Hiring ($4{:}1$ ratio):} \texttt{EXP\_k15\_sla0\_gs} ($k^*=15$, Batch GS) retains \textbf{$94.2\%$} of matches ($555$ vs.\ $589$; exact three-solver agreement \textbf{555/555/555}, $\varepsilon \le 0.61\%$), cuts backlog \textbf{$-17.0\%$} ($80.4\% \to 66.7\%$), lifts net seeker welfare \textbf{$+12.9\%$} ($+1{,}539.8 \to +1{,}737.8$), and eliminates $100\%$ of deadweight boost spend ($78.9 \to 0.0$).
+  \item \textbf{Partner Search ($1{:}1$ ratio, $68.4\%$ \texttt{YMMV} variance):} \texttt{EXP\_k20\_sla75\_gs} ($k^*=20$, $75\%$ reply-SLA refund, Batch GS) retains \textbf{$92.8\%$} of matches ($1{,}519$ vs.\ $1{,}636$; three-solver check $1{,}519 / 1{,}473 / 1{,}475$, $\varepsilon \le 0.94\%$), cuts backlog \textbf{$-17.9\%$} ($69.2\% \to 56.9\%$), lifts net welfare \textbf{$+7.0\%$} ($+3{,}439.8 \to +3{,}680.8$), and eliminates $100\%$ of boost spend ($159.1 \to 0.0$).
+\end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig4_exploratory_k_pareto_and_shrouded_boost.pdf}
+  \caption{\textbf{EXPLORATORY (Post-\texttt{PREREG\_V1}):} Left \& Center: 48-design non-purchasable $k$-token Pareto frontiers showing distinct optimal $k^*$ budgets for $4{:}1$ Hiring ($k^*=15$) vs.\ $1{:}1$ Partner Search ($k^*=20+\text{SLA}$). Right: squeezed-to-baseline boost-spend ratio under efficacy-belief inflation ($m \in [1, 3]$) and pooled-odds opacity (squares at $m=1.0$).}
+  \label{fig:pareto}
+\end{figure}
+
+\paragraph{Shrouded-Odds \& Perceived-Boost-Efficacy Diagnostic.} To investigate why \textbf{H2b} failed, we held true \texttt{M1} clearing fixed while varying seeker perceived boost efficacy $m \in [1.0, 3.0]$ and testing pooled-odds opacity (where seekers observe only market-wide mean visibility/clearing cutoffs rather than segment bottlenecks). Uniform efficacy inflation expands overall boost adoption in Hiring ($29.2\% \to 56.0\%$ at $m=2.5$, lowering realized welfare $+1{,}539.8 \to +1{,}432.2$), yet keeps squeezed-to-baseline spend below parity ($0.12\times$--$0.34\times$ Hiring; $0.70\times$--$0.79\times$ Partner). Pooled-odds opacity alone shifts Hiring \texttt{Sq/Bl} from $0.276\times$ to $0.828\times$, and combined with $m=2.0$ reaches $1.104\times$---still below the preregistered $1.25\times$ threshold. Thus, strong regressive overspending by squeezed cohorts would require \emph{targeted} loss-aversion or asymmetric marketing beyond uniform optimism or simple mean-cutoff pooling.
+
+\section{Limitations \& \texttt{YMMV} Epistemic Boundaries}
+\begin{enumerate}
+  \item \textbf{Omitted Screener Fatigue Cost:} Measuring only seeker-side net welfare ignores the real-world labor cost borne by recruiters and receivers screening inflated queues. Incorporating positive marginal review costs is an immediate next extension for \textbf{H1}.
+  \item \textbf{Static One-Shot Clearing:} Multi-period dynamic arrivals, platform switching/multi-homing, and learned reputation scores are abstracted into single-cycle equilibria.
+  \item \textbf{Census Proxy Granularity:} Table \texttt{B12002D} aggregates Asian-alone marital status across origin groups; origin-specific sub-cell weights rely on \texttt{B02015} shares rather than full joint public microdata.
+  \item \textbf{Distribution, Not Destiny (\texttt{YMMV}):} Every quantile horizon confirms wide individual overlap. Aggregate micro-segment statistics cannot predict or constrain any single person's career or relationship outcome.
+\end{enumerate}
+
+\begin{thebibliography}{9}
+\bibitem{galeshapley1962} D.\ Gale and L.\ S.\ Shapley, ``College admissions and the stability of marriage,'' \emph{American Mathematical Monthly}, 69(1):9--15, 1962.
+\bibitem{roth2008} A.\ E.\ Roth, ``Deferred acceptance algorithms: History, theory, practice, and open questions,'' \emph{International Journal of Game Theory}, 36(3--4):537--569, 2008.
+\bibitem{coles2013} P.\ Coles, A.\ Kushnir, and M.\ Niederle, ``Preference signaling in matching markets,'' \emph{American Economic Journal: Microeconomics}, 5(2):99--134, 2013.
+\bibitem{fisman2006} R.\ Fisman, S.\ S.\ Iyengar, E.\ Kamenica, and I.\ Simonson, ``Gender differences in mate selection: Evidence from a speed dating experiment,'' \emph{Quarterly Journal of Economics}, 121(2):673--697, 2006.
+\bibitem{gabaix2006} X.\ Gabaix and D.\ Laibson, ``Shrouded attributes, consumer myopia, and information suppression in competitive markets,'' \emph{Quarterly Journal of Economics}, 121(2):505--540, 2006.
+\end{thebibliography}
+
+\end{document}

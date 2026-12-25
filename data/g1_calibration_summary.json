@@ -1,0 +1,140 @@
+{
+  "generated_utc": "2026-12-25T03:07:21.982918+00:00",
+  "elapsed_s": 4.972,
+  "speed_dating_fit": {
+    "source": "Fisman, Iyengar, Kamenica & Simonson (QJE 2006), OpenML 40536 SpeedDating.arff",
+    "total_rows_parsed": 8378,
+    "complete_cases_fitted": 8006,
+    "mean_partner_yes_rate": 0.430427,
+    "mean_mutual_match_rate": 0.170122,
+    "male_rater_yes_rate": 0.486236,
+    "female_rater_yes_rate": 0.374813,
+    "intercept": -5.735892,
+    "beta_vertical_logit": 8.265588,
+    "gamma_homophily_logit": 0.032121,
+    "tau_female_selectivity_offset_logit": 0.380482,
+    "mcfadden_pseudo_r2": 0.181566,
+    "unexplained_latent_variance_share": 0.683716,
+    "empirical_obs_to_noise_ratio": 0.680143,
+    "sigma_ymmv_calibrated": 0.378079,
+    "brier_score": 0.189409,
+    "converged": true
+  },
+  "fred_labor": {
+    "jolts_openings_latest_k": 7739.0,
+    "jolts_openings_latest_date": "2026-10-01",
+    "jolts_hires_latest_k": 5365.0,
+    "jolts_openings_to_hires_latest": 1.4425,
+    "indeed_total_peak": {
+      "date": "2022-03-31",
+      "index": 161.15
+    },
+    "indeed_total_latest": {
+      "date": "2026-12-11",
+      "index": 107.47
+    },
+    "indeed_total_drop_from_peak_pct": -33.31,
+    "indeed_software_peak": {
+      "date": "2022-02-28",
+      "index": 233.85
+    },
+    "indeed_software_latest": {
+      "date": "2026-12-11",
+      "index": 82.43
+    },
+    "indeed_software_drop_from_peak_pct": -64.75,
+    "indeed_software_vs_total_ratio_latest": 0.767,
+    "indeed_software_baseline_2020_02": 100.0
+  },
+  "hiring": {
+    "n_candidate_cells": 6480,
+    "n_vacancy_cells": 540,
+    "ipf_iterations": 13,
+    "ipf_converged": true,
+    "max_marginal_l1_error": 8.902008154238516e-10,
+    "marginal_l1_errors": {
+      "cbsa_x_soc": 8.902008154238516e-10,
+      "cbsa_x_cred": 5.479271010940868e-11,
+      "cbsa_x_spons": 1.9895066284482422e-10,
+      "soc_x_spons": 4.650995035513297e-16,
+      "seniority": 5.086377928882298e-16
+    },
+    "total_employment_mass": 84226612.8,
+    "n_candidates_synthesized": 200000,
+    "n_vacancies_synthesized": 25000,
+    "software_ai_share": 0.05679,
+    "new_visa_sponsorship_share": 0.04952,
+    "ymmv_shock_quantiles_all": {
+      "p10": -0.48422072187759085,
+      "p25": -0.2552336429051767,
+      "p50": -0.0005548832260833093,
+      "p75": 0.25466444225092333,
+      "p90": 0.48470235909736825,
+      "iqr": 0.5098980851561,
+      "mean": 4.953510344965952e-05,
+      "n": 200000.0
+    }
+  },
+  "partner": {
+    "n_cells": 10500,
+    "ipf_iterations": 1,
+    "ipf_converged": true,
+    "max_marginal_l1_error": 6.47228816492655e-16,
+    "marginal_l1_errors": {
+      "cbsa_x_sex_x_origin": 4.675006675684012e-16,
+      "cbsa_x_age": 5.641267469837475e-16,
+      "cbsa_x_edu": 2.6586799662990854e-16,
+      "age_x_intent": 6.47228816492655e-16
+    },
+    "total_unmarried_mass": 24821692.1,
+    "n_agents_synthesized": 200000,
+    "metro_diagnostics": {
+      "12420_Austin": {
+        "unmarried_22_49_mass": 512761.8,
+        "overall_m_to_f_ratio": 1.114,
+        "south_asian_share_pct": 2.62,
+        "south_asian_m_to_f_ratio": 1.1855
+      },
+      "19100_DFW": {
+        "unmarried_22_49_mass": 1452302.7,
+        "overall_m_to_f_ratio": 0.9994,
+        "south_asian_share_pct": 2.91,
+        "south_asian_m_to_f_ratio": 1.1048
+      },
+      "26420_Houston": {
+        "unmarried_22_49_mass": 1358759.8,
+        "overall_m_to_f_ratio": 1.0257,
+        "south_asian_share_pct": 2.08,
+        "south_asian_m_to_f_ratio": 1.1446
+      },
+      "41860_SF": {
+        "unmarried_22_49_mass": 870917.5,
+        "overall_m_to_f_ratio": 1.0807,
+        "south_asian_share_pct": 4.82,
+        "south_asian_m_to_f_ratio": 1.1336
+      },
+      "41940_SanJose": {
+        "unmarried_22_49_mass": 356752.2,
+        "overall_m_to_f_ratio": 1.2088,
+        "south_asian_share_pct": 8.83,
+        "south_asian_m_to_f_ratio": 1.2903
+      },
+      "35620_NYC": {
+        "unmarried_22_49_mass": 3654151.0,
+        "overall_m_to_f_ratio": 0.9846,
+        "south_asian_share_pct": 3.46,
+        "south_asian_m_to_f_ratio": 1.0132
+      }
+    },
+    "ymmv_shock_quantiles_all": {
+      "p10": -0.4849651028727646,
+      "p25": -0.2523039852919167,
+      "p50": 0.0015923125349575744,
+      "p75": 0.25563716281616966,
+      "p90": 0.48382254149548704,
+      "iqr": 0.5079411481080864,
+      "mean": 0.0008104747332453962,
+      "n": 200000.0
+    }
+  }
+}

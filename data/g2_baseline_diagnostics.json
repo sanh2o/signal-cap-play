@@ -1,0 +1,68 @@
+{
+  "generated_utc": "2026-12-25T03:39:56.162724+00:00",
+  "sigma_ymmv": 0.378079,
+  "tracks": {
+    "hiring_static_sample": {
+      "era_2014_2019_subsidy": {
+        "regime_id": "era_2014_2019_subsidy",
+        "elapsed_s": 0.0773,
+        "n_matches": 122,
+        "match_rate": 0.061,
+        "mean_outbound_signals": 273.881,
+        "bayesian_snr": 0.023763,
+        "unscreened_backlog_share": 0.982951,
+        "n_boosted_proposers": 1927,
+        "total_boost_spend": 10020.4,
+        "total_net_welfare": -256954.33,
+        "min_segment_iqr": 3.3154,
+        "median_segment_iqr": 5.8869
+      },
+      "era_2020_2026_squeeze": {
+        "regime_id": "era_2020_2026_squeeze",
+        "elapsed_s": 0.0558,
+        "n_matches": 52,
+        "match_rate": 0.026,
+        "mean_outbound_signals": 405.168,
+        "bayesian_snr": 0.016188,
+        "unscreened_backlog_share": 0.988475,
+        "n_boosted_proposers": 1499,
+        "total_boost_spend": 29980.0,
+        "total_net_welfare": -60565.61,
+        "min_segment_iqr": 1.4034,
+        "median_segment_iqr": 10.3543
+      }
+    },
+    "partner_static_sample": {
+      "era_2014_2019_subsidy": {
+        "regime_id": "era_2014_2019_subsidy",
+        "elapsed_s": 0.096,
+        "n_matches": 103,
+        "match_rate": 0.085833,
+        "mean_outbound_signals": 700.1717,
+        "bayesian_snr": 0.009432,
+        "unscreened_backlog_share": 0.979171,
+        "n_boosted_proposers": 1083,
+        "total_boost_spend": 5631.6,
+        "total_net_welfare": -386649.8,
+        "min_segment_iqr": 41.1262,
+        "median_segment_iqr": 47.0013
+      },
+      "era_2020_2026_squeeze": {
+        "regime_id": "era_2020_2026_squeeze",
+        "elapsed_s": 0.0984,
+        "n_matches": 42,
+        "match_rate": 0.035,
+        "mean_outbound_signals": 1056.1217,
+        "bayesian_snr": 0.006273,
+        "unscreened_backlog_share": 0.986191,
+        "n_boosted_proposers": 739,
+        "total_boost_spend": 14780.0,
+        "total_net_welfare": -63038.89,
+        "min_segment_iqr": 12.8187,
+        "median_segment_iqr": 20.477
+      }
+    }
+  },
+  "total_elapsed_s": 1.009,
+  "note": "Strictly static single-pass wiring check; zero self-play equilibrium iteration and zero M4-M6 counterfactual sweeps."
+}

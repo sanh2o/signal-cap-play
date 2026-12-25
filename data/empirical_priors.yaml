@@ -1,0 +1,89 @@
+# Empirical priors & citation-locked benchmark moments for SignalCapPlay (Gate G1)
+#
+# Disclaimer — YMMV (Your Mileage May Vary): Micro-segment and population matching equilibria
+# model statistical distributions calibrated to public aggregate datasets, not individual
+# outcomes. Real-world hiring and partner search depend heavily on unobserved individual
+# attributes, offline networks, timing, and idiosyncratic human chemistry — YMMV.
+# Independent computational economics and market-design research; zero private user data.
+#
+# Every entry documents peer-reviewed literature or public aggregate report anchors.
+# Unarchived blog folklore is strictly excluded from core calibration.
+
+citations:
+  coles_kushnir_niederle_2013:
+    doi: "10.1257/mic.5.2.99"
+    journal: "AEJ: Microeconomics (2013)"
+    title: "Preference Signaling in Matching Markets"
+    moments:
+      signals_per_candidate: 2
+      note: "AEA economics job market preference-signaling natural experiment; non-purchasable scarce signals carry substantial interview-conversion uplift especially for thinner/non-flagship matches."
+      prior_interview_uplift_range: [1.3, 2.2]
+      status: "literature_prior_for_validation"
+
+  hitsch_hortacsu_ariely_2010:
+    doi: "10.1257/aer.100.1.130"
+    journal: "American Economic Review (2010)"
+    title: "Matching and Sorting in Online Dating"
+    moments:
+      note: "Foundational empirical sorting estimates using a revealed-preference discrete-choice framework; documents strong horizontal homophily plus vertical attribute sorting and substantial idiosyncratic taste variance."
+      prior_homophily_positive: true
+      status: "literature_prior_for_validation"
+
+  bruch_newman_2018:
+    doi: "10.1126/sciadv.aap9815"
+    journal: "Science Advances (2018)"
+    title: "Aspirational pursuit of mates in online dating markets"
+    moments:
+      note: "Documents asymmetric initiation selectivity and upward-sloping pursuit (~25% desirability gap on average across sampled US urban markets, with declining reply probability at extreme gaps)."
+      prior_aspirational_gap_fraction: 0.25
+      status: "literature_prior_for_validation"
+
+  fisman_iyengar_kamenica_simonson_2006:
+    doi: "10.1162/qjec.2006.121.2.673"
+    journal: "Quarterly Journal of Economics (2006)"
+    title: "Gender Differences in Mate Selection: Evidence From a Speed Dating Experiment"
+    moments:
+      source_file: "data/raw/matching/SpeedDating.arff"
+      openml_id: 40536
+      expected_rows: 8378
+      status: "direct_empirical_fit_at_G1"
+
+  kline_rose_walters_2022:
+    doi: "10.1093/qje/qjac024"
+    journal: "Quarterly Journal of Economics (2022)"
+    title: "Systemic Discrimination Among Large U.S. Employers"
+    moments:
+      note: "Large-scale correspondence experiment establishing substantial cross-firm heterogeneity in callback rates and screening noise across Fortune 500 employers."
+      status: "literature_prior_for_validation"
+
+  nrmp_eras_public_reports:
+    portal: "https://www.nrmp.org/match-data/"
+    note: "Historical NRMP/ERAS application-inflation context; exact PDF table transcription reserved for Gate G2 diagnostic comparison if needed. aamc.org interactive API returned HTTP 403 and is excluded from automated scraping."
+    status: "context_only_G2_manual_transcription_if_needed"
+
+calibration_priors:
+  hiring:
+    remote_us_pool_share: 0.14
+    non_citizen_transfer_ead_share: 0.55
+    non_citizen_new_visa_share: 0.45
+    # Visa-sponsorship relative concentration across SOC clusters (normalized inside IPF pre-raking)
+    soc_sponsorship_intensity:
+      Software_AI: 3.4
+      Other_Engineering_STEM: 2.3
+      Finance_Business: 1.0
+      Healthcare: 0.85
+      Skilled_Ops_Trades: 0.35
+      Early_Career_General: 0.25
+    seniority_age_split_weights:
+      Entry_0_2y: [0.65, 0.25, 0.08, 0.02]
+      Mid_3_6y: [0.15, 0.55, 0.22, 0.08]
+      Senior_7_12y: [0.02, 0.18, 0.52, 0.28]
+      Staff_Exec_13p: [0.00, 0.02, 0.18, 0.80]
+  partner:
+    # Intent horizon shares by age band [Long_Term, Exploratory_Short]
+    intent_by_age_band:
+      "22_25": [0.42, 0.58]
+      "26_29": [0.60, 0.40]
+      "30_34": [0.74, 0.26]
+      "35_39": [0.80, 0.20]
+      "40_47": [0.82, 0.18]

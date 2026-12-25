@@ -1,0 +1,19 @@
+{
+  "source": "Fisman, Iyengar, Kamenica & Simonson (QJE 2006), OpenML 40536 SpeedDating.arff",
+  "total_rows_parsed": 8378,
+  "complete_cases_fitted": 8006,
+  "mean_partner_yes_rate": 0.430427,
+  "mean_mutual_match_rate": 0.170122,
+  "male_rater_yes_rate": 0.486236,
+  "female_rater_yes_rate": 0.374813,
+  "intercept": -5.735892,
+  "beta_vertical_logit": 8.265588,
+  "gamma_homophily_logit": 0.032121,
+  "tau_female_selectivity_offset_logit": 0.380482,
+  "mcfadden_pseudo_r2": 0.181566,
+  "unexplained_latent_variance_share": 0.683716,
+  "empirical_obs_to_noise_ratio": 0.680143,
+  "sigma_ymmv_calibrated": 0.378079,
+  "brier_score": 0.189409,
+  "converged": true
+}

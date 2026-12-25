@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<!-- Disclaimer — YMMV (Your Mileage May Vary): Micro-segment and population matching equilibria model statistical distributions calibrated to public aggregate datasets, not individual outcomes. Real-world hiring and partner search depend heavily on unobserved individual attributes, offline networks, timing, and idiosyncratic human chemistry — YMMV. Independent computational economics and market-design research; zero private user data. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SignalCapPlay — Tier 0 Two-Sided Matching Observatory</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand-group">
+        <span class="brand-kicker">Tier 0 · Two-Sided Matching &amp; Mechanism Design · Public Open-Source Edition</span>
+        <h1 class="brand-title">SignalCapPlay Observatory</h1>
+      </div>
+      <nav class="masthead-links" aria-label="Primary links">
+        <a class="nav-pill" href="https://sanh2o.github.io/">← Portfolio</a>
+        <a class="nav-pill" href="https://github.com/sanh2o/signal-cap-play">Source Code</a>
+        <a class="nav-pill" href="paper/signal_cap_play.pdf">Working Paper PDF</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="disclaimer-bar" role="note">
+    Disclaimer — YMMV (Your Mileage May Vary): Micro-segment and population matching equilibria model statistical distributions calibrated to public aggregate datasets, not individual outcomes. Real-world hiring and partner search depend heavily on unobserved individual attributes, offline networks, timing, and idiosyncratic human chemistry — YMMV. Independent computational economics and market-design research; zero private user data.
+  </div>
+
+  <nav class="tab-strip" aria-label="Observatory chapters">
+    <div class="tab-strip-inner" role="tablist">
+      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-brief">1. Executive Brief &amp; H1–H3</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-ymmv">2. Micro-Segment &amp; YMMV Overlap</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-sec">3. SEC 10-K Era &amp; Boosts</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-pareto">4. Exploratory k* Pareto Lab</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-paper">5. Paper PDF &amp; Methods</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- TAB 1: EXECUTIVE BRIEF & PREREGISTERED FALSIFICATION LEDGER -->
+    <section id="tab-brief" class="tab-panel active" role="tabpanel">
+      <div class="chapter-header">
+        <div class="chapter-kicker">Chapter I · Short-Equivalent Read &amp; Frozen prereg-v1 Verdicts</div>
+        <h2>Congestion Collapse, Paid-Boost Cancellation &amp; Honest Falsifications</h2>
+        <p>Evaluating two-sided matching across finely subdivided US micro-segments (<strong>6,480 × 540</strong> Hiring cells; <strong>10,500</strong> Partner-Search cells) calibrated to 15 official public datasets. Under frozen <code>PREREG_V1.md</code> (tag <code>prereg-v1</code>), all three preregistered hypotheses were honestly evaluated as <strong>FALSIFIED</strong> — revealing richer structural economics than our initial conjectures.</p>
+      </div>
+
+      <div id="kpi-strip" class="kpi-grid"></div>
+
+      <div id="verdict-grid" class="grid-3"></div>
+
+      <div class="control-strip">
+        <div class="ctrl-group">
+          <label>Track</label>
+          <button class="seg-btn active" data-brief-track="hiring">Hiring (4:1 ratio)</button>
+          <button class="seg-btn" data-brief-track="partner">Partner Search (1:1 ratio)</button>
+        </div>
+        <div class="ctrl-group">
+          <label>Metric</label>
+          <select id="brief-metric" class="ctrl-select">
+            <option value="total_net_welfare">Total Net Seeker Welfare</option>
+            <option value="unscreened_backlog_share">Unscreened Backlog Share (%)</option>
+            <option value="bayesian_snr">Bayesian Signal-to-Noise (SNR)</option>
+            <option value="match_rate">Match Rate (%)</option>
+            <option value="total_boost_spend">Total Paid-Boost Spend</option>
+            <option value="mean_outbound_signals">Mean Outbound Signals / Seeker</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card compact">
+          <h3>Gate G3 Equilibrium Comparison (3-Solver Verified)</h3>
+          <p class="card-note">Bars show <code>damped_ibr</code> equilibrium; diamond &amp; triangle markers show independent <code>smoothed_fp_qre</code> and <code>multiplicative_weights</code> convergence on Era 1, Era 2, M1, M5, and M6.</p>
+          <div id="chart-regimes" class="chart-wrap"></div>
+          <div class="legend-row">
+            <span class="legend-item"><span class="swatch indigo"></span>Era 1 Subsidy</span>
+            <span class="legend-item"><span class="swatch slate"></span>Era 2 No Boost</span>
+            <span class="legend-item"><span class="swatch terra"></span>M1 Boost+Throttle</span>
+            <span class="legend-item"><span class="swatch teal"></span>M5/M6 k=7 Cap</span>
+          </div>
+        </div>
+        <div class="card compact">
+          <h3>Cross-Solver Convergence &amp; Sobol Ledger</h3>
+          <p class="card-note">Exact equilibrium comparison across three independent solver families on <code>M1_baseline_unlimited</code> and <code>M6_batch_gs_tokens</code>, plus 64-point Sobol robustness.</p>
+          <div class="table-scroll">
+            <table id="tbl-solvers">
+              <thead>
+                <tr>
+                  <th>Regime</th>
+                  <th class="num">IBR (M / W)</th>
+                  <th class="num">QRE (M / W)</th>
+                  <th class="num">MW (M / W)</th>
+                  <th class="num">Max ε</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div id="sobol-callout" class="callout-amber"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: MICRO-SEGMENT & YMMV OVERLAP EXPLORER -->
+    <section id="tab-ymmv" class="tab-panel" role="tabpanel">
+      <div class="chapter-header">
+        <div class="chapter-kicker">Chapter II · Why Population Means Mislead (YMMV)</div>
+        <h2>Within-Segment Net Utility Overlap &amp; Empirical Latent Variance</h2>
+        <p>Individual matching outcomes exhibit wide horizontal dispersion. In <code>SpeedDating.arff</code> (Fisman et al. QJE 2006, <code>N = 8,006</code> complete pairs), observable traits explain only <code>McFadden R² = 0.182</code> — leaving <strong>68.4% unexplained idiosyncratic chemistry</strong> (<code>σ_ymmv = 0.378</code>). Range bars below show <code>P10–P90</code> whiskers, <code>P25–P75</code> IQR boxes, and <code>P50</code> medians across micro-segments.</p>
+      </div>
+
+      <div class="control-strip">
+        <div class="ctrl-group">
+          <label>Track</label>
+          <button class="seg-btn active" data-ymmv-track="hiring">Hiring (SOC × Sponsorship)</button>
+          <button class="seg-btn" data-ymmv-track="partner">Partner (Focal CBSAs × Origin)</button>
+        </div>
+        <div class="ctrl-group">
+          <label>Mechanism</label>
+          <select id="ymmv-regime" class="ctrl-select">
+            <option value="M1_baseline_unlimited">M1: Unlimited + Paid Boosts</option>
+            <option value="era_2014_2019_subsidy">Era 1: 2014–2019 Subsidy</option>
+            <option value="M6_batch_gs_tokens">M6: k=7 + SLA + Batch GS</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card compact">
+          <h3>Within-Segment P10 / P25 / P50 / P75 / P90 Horizon</h3>
+          <p class="card-note">Terracotta marks the focal squeezed stratum; teal marks the same-CBSA/SOC modal comparator. Hover any row for exact quantiles and sample count.</p>
+          <div id="chart-ymmv" class="chart-wrap tall"></div>
+        </div>
+        <div class="card compact">
+          <h3>Empirical YMMV Variance &amp; Metro M:F Ratios</h3>
+          <p class="card-note">Left/top: SpeedDating bilateral variance decomposition. Below: ACS 2022/2023 unmarried (22–49) sex ratios across focal metros (note: <code>B12002D</code> proxy caveat documented in Chapter V).</p>
+          <div id="chart-variance" class="chart-wrap"></div>
+          <div class="table-scroll">
+            <table id="tbl-metros">
+              <thead>
+                <tr>
+                  <th>CBSA Metro</th>
+                  <th class="num">Unmarried 22–49</th>
+                  <th class="num">Overall M:F</th>
+                  <th class="num">S. Asian Share</th>
+                  <th class="num">S. Asian M:F</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div id="ymmv-overlap-callout" class="callout-teal"></div>
+    </section>
+
+    <!-- TAB 3: SEC 10-K ERA SHIFT & SHROUDED-ODDS BOOST CANCELLATION -->
+    <section id="tab-sec" class="tab-panel" role="tabpanel">
+      <div class="chapter-header">
+        <div class="chapter-kicker">Chapter III · Audited Filings (2013–2025) &amp; Exploratory Opacity Diagnostic</div>
+        <h2>Implicit-Subsidy Withdrawal &amp; When Paid Boosts Turn Regressive</h2>
+        <p>Two-CIK standalone <code>MTCH</code> SEC EDGAR 10-K stitch (<code>0.000000%</code> overlap difference in 2018 &amp; 2019) documents <code>S&amp;M / Revenue</code> falling <strong>30.0% → 17.5% (−12.5 pp)</strong>. In Gate G3, rational squeezed seekers spent <em>less</em> on boosts (<code>H2b</code> failed). Use the exploratory slider below to test when perceived boost efficacy or pooled-odds opacity flips overspending above <code>1.25×</code>.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card compact">
+          <h3>SEC EDGAR 10-K: Sales &amp; Marketing % of Revenue</h3>
+          <p class="card-note">Audited annual filings for <code>MTCH</code> (2013–2025), <code>BMBL</code> (2019–2025), <code>UPWK</code> (2016–2025), and <code>ZIP</code> (2019–2025). Shaded bands contrast Era 1 vs. Era 2.</p>
+          <div id="chart-sec" class="chart-wrap"></div>
+          <div class="legend-row">
+            <span class="legend-item"><span class="swatch teal"></span>MTCH</span>
+            <span class="legend-item"><span class="swatch terra"></span>BMBL</span>
+            <span class="legend-item"><span class="swatch indigo"></span>UPWK</span>
+            <span class="legend-item"><span class="swatch amber"></span>ZIP</span>
+          </div>
+        </div>
+        <div class="card compact">
+          <h3>FRED Indeed Job Postings Index (Feb 2020 = 100)</h3>
+          <p class="card-note">Software Development postings fell <strong>−64.75%</strong> from their Feb 2022 peak (233.85 → 82.43), nearly double the −33.31% drop across all US postings.</p>
+          <div id="chart-fred" class="chart-wrap"></div>
+          <div class="legend-row">
+            <span class="legend-item"><span class="swatch indigo"></span>Total US (IHLIDXUS)</span>
+            <span class="legend-item"><span class="swatch terra"></span>Software Dev (IHLIDXUSTPSOFTDEVE)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="verdict-head">
+          <h3>Exploratory Shrouded-Odds &amp; Perceived-Boost-Efficacy Lab</h3>
+          <span class="badge badge-exploratory">EXPLORATORY · Post-PREREG_V1</span>
+        </div>
+        <p class="card-note">True clearing in <code>M1_baseline_unlimited</code> is held fixed while seekers hold perceived boost efficacy multiplier <code>m</code> or observe only pooled market-wide odds.</p>
+        <div class="control-strip">
+          <div class="ctrl-group">
+            <label for="boost-m-slider">Perceived Efficacy (m)</label>
+            <input id="boost-m-slider" class="ctrl-range" type="range" min="0" max="5" step="1" value="0">
+            <span id="boost-m-val" class="ctrl-val">1.00×</span>
+          </div>
+          <div class="ctrl-group">
+            <label><input id="pooled-odds-chk" type="checkbox"> Pooled-Odds Opacity</label>
+          </div>
+        </div>
+        <div id="chart-shrouded" class="chart-wrap"></div>
+        <div id="shrouded-callout" class="callout-amber"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: EXPLORATORY k* PARETO LAB -->
+    <section id="tab-pareto" class="tab-panel" role="tabpanel">
+      <div class="chapter-header">
+        <div class="chapter-kicker exploratory">Chapter IV · EXPLORATORY (Post-PREREG_V1) Mechanism Design</div>
+        <h2>Interactive k-Token Cap &amp; Clearing-Rule Pareto Frontier</h2>
+        <p>Frozen <code>PREREG_V1</code> tested only <code>k = 7</code> (<code>H3 = FALSIFIED</code>). This explicitly exploratory post-G3 sweep maps 48 non-purchasable <code>k</code>-token designs per track (<code>k ∈ {2..35, ∞}</code> × Reply-SLA Refund × Clearing Rule), showing why <code>4:1</code> vertical Hiring and <code>1:1</code> horizontal Partner Search require distinct <code>k*</code> budgets.</p>
+      </div>
+
+      <div class="control-strip">
+        <div class="ctrl-group">
+          <label>Track</label>
+          <button class="seg-btn active" data-pareto-track="hiring">Hiring (4:1 ratio)</button>
+          <button class="seg-btn" data-pareto-track="partner">Partner Search (1:1 ratio)</button>
+        </div>
+        <div class="ctrl-group">
+          <label for="k-slider">Token Cap (k)</label>
+          <input id="k-slider" class="ctrl-range" type="range" min="0" max="11" step="1" value="4">
+          <span id="k-val" class="ctrl-val">k = 7</span>
+        </div>
+        <div class="ctrl-group">
+          <label><input id="sla-chk" type="checkbox" checked> 75% Reply-SLA Refund</label>
+        </div>
+        <div class="ctrl-group">
+          <label><input id="gs-chk" type="checkbox" checked> Batch Gale-Shapley</label>
+        </div>
+      </div>
+
+      <div id="pareto-kpis" class="kpi-grid"></div>
+
+      <div class="grid-2">
+        <div class="card compact">
+          <h3>2D Pareto Frontier: Unscreened Backlog vs. Match Retention</h3>
+          <p class="card-note">Teal rings lie on the 4-objective Pareto frontier; amber star marks track-recommended <code>k*</code>; terracotta cross marks <code>M1</code> baseline; large slate ring highlights your selected slider design.</p>
+          <div id="chart-pareto" class="chart-wrap"></div>
+        </div>
+        <div class="card compact">
+          <h3>Selected Frontier Slice &amp; 3-Solver Cross-Check</h3>
+          <p class="card-note">All designs matching your active SLA refund &amp; clearing toggles. Highlighted row is your active <code>k</code> selection.</p>
+          <div class="table-scroll">
+            <table id="tbl-pareto">
+              <thead>
+                <tr>
+                  <th class="num">k</th>
+                  <th class="num">Matches</th>
+                  <th class="num">Retain</th>
+                  <th class="num">Backlog</th>
+                  <th class="num">SNR</th>
+                  <th class="num">Welfare</th>
+                  <th>Pareto</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div id="pareto-rec-callout" class="callout-teal"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: WORKING PAPER PDF, METHODS & SOURCES -->
+    <section id="tab-paper" class="tab-panel" role="tabpanel">
+      <div class="chapter-header">
+        <div class="chapter-kicker">Chapter V · Monograph PDF, Provenance &amp; Epistemic Limits</div>
+        <h2>Working Paper, 15 SHA-256 Datasets &amp; Transparent Caveats</h2>
+        <p>Every model parameter traces to a SHA-256-verified public aggregate dataset. Unarchived blog commentary and private user records are strictly excluded. All Gate G3 falsifications and Census proxy limitations are preserved verbatim.</p>
+      </div>
+
+      <div class="card">
+        <div class="verdict-head">
+          <h3>Working Paper PDF (Tectonic LaTeX Build)</h3>
+          <a class="nav-pill" href="paper/signal_cap_play.pdf">Open / Download PDF</a>
+        </div>
+        <iframe class="pdf-frame" src="paper/signal_cap_play.pdf" title="SignalCapPlay Working Paper PDF"></iframe>
+      </div>
+
+      <div class="grid-2">
+        <div class="card compact">
+          <h3>Public Data Provenance (15/15 SHA-256 Verified)</h3>
+          <div class="table-scroll">
+            <table id="tbl-sources">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Dataset</th>
+                  <th class="num">Size</th>
+                  <th>SHA-256</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="card compact">
+          <h3>Methodological &amp; Epistemic Caveats</h3>
+          <ul>
+            <li><strong>Preregistration Lock:</strong> <code>main/docs/PREREG_V1.md</code> is frozen at tag <code>prereg-v1</code> (SHA-256 prefix <code>82e3be6969ec0a00</code>). All three Gate G3 hypotheses were evaluated verbatim as <code>FALSIFIED</code>.</li>
+            <li><strong>Census Proxy Caveat (<code>B12002D</code>):</strong> Public ACS table <code>B12002D</code> reports combined Asian-alone marital status by sex rather than disaggregating South Asian vs. East/SE Asian unmarried counts; <code>B02015</code> supplies metro origin shares.</li>
+            <li><strong>Excluded Unarchived Folklore:</strong> Unarchived 2014–2016 dating-app blog commentary is excluded from core calibration. All bilateral parameters come from Fisman et al. (QJE 2006) OpenML <code>40536</code>.</li>
+            <li><strong>No Screener Overload Cost in H1:</strong> Gate G3 measured seeker-side net welfare only; adding positive screener review costs would change the sign of <code>ΔW</code> when action cost collapses.</li>
+            <li><strong>Mandatory YMMV:</strong> Micro-segment equilibria summarize statistical distributions, never individual destiny or guarantees.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>SignalCapPlay · Tier 0 Independent Computational Economics Research · Max 8 CPU threads</span>
+    <span id="footer-meta" class="mono">Loading provenance...</span>
+  </footer>
+
+  <div id="tooltip" class="tooltip hidden" role="tooltip"></div>
+
+  <script src="vendor/d3.v7.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

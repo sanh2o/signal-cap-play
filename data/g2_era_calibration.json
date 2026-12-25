@@ -1,0 +1,112 @@
+{
+  "generated_utc": "2026-12-25T03:40:20.970280+00:00",
+  "sources": "US SEC EDGAR XBRL companyfacts (local data/raw/sec/, zero network calls)",
+  "mtch_two_cik_stitch_checks": {
+    "2018": {
+      "pre_rev_m": 1729.85,
+      "cur_rev_m": 1729.85,
+      "rev_rel_diff": 0.0,
+      "pre_sm_m": 419.954,
+      "cur_sm_m": 419.954,
+      "sm_rel_diff": 0.0
+    },
+    "2019": {
+      "pre_rev_m": 2051.258,
+      "cur_rev_m": 2051.258,
+      "rev_rel_diff": 0.0,
+      "pre_sm_m": 427.44,
+      "cur_sm_m": 427.44,
+      "sm_rel_diff": 0.0
+    }
+  },
+  "panel_row_count": 37,
+  "ticker_year_spans": {
+    "MTCH": [
+      2013,
+      2025
+    ],
+    "BMBL": [
+      2019,
+      2025
+    ],
+    "UPWK": [
+      2016,
+      2025
+    ],
+    "ZIP": [
+      2019,
+      2025
+    ]
+  },
+  "era_summaries": {
+    "MTCH": {
+      "era1_2014_2019": {
+        "sm_pct_rev_mean": 29.995,
+        "op_margin_pct_mean": 27.948,
+        "yoy_rev_growth_mean": 17.253
+      },
+      "era2_2022_2025": {
+        "sm_pct_rev_mean": 17.501,
+        "op_margin_pct_mean": 23.021,
+        "yoy_rev_growth_mean": 4.01
+      },
+      "sm_intensity_drop_pp": -12.494,
+      "yr_2025_yoy_rev_growth_pct": 0.225,
+      "yr_2025_op_margin_pct": 25.021
+    },
+    "UPWK": {
+      "era1_2016_2019": {
+        "sm_pct_rev_mean": 27.414,
+        "op_margin_pct_mean": -5.299,
+        "yoy_rev_growth_mean": 22.296
+      },
+      "era2_2022_2025": {
+        "sm_pct_rev_mean": 28.557,
+        "op_margin_pct_mean": 2.069,
+        "yoy_rev_growth_mean": 12.116
+      },
+      "yr_2022_to_2025_op_margin_swing_pp": 31.394,
+      "yr_2025_sm_pct_rev": 18.204,
+      "yr_2025_op_margin_pct": 16.414
+    },
+    "BMBL": {
+      "yr_2019_sm_pct_rev": 29.227,
+      "yr_2025_sm_pct_rev": 17.133,
+      "yr_2025_yoy_rev_growth_pct": -9.89,
+      "yr_2025_op_margin_pct": -83.443
+    },
+    "ZIP": {
+      "yr_2022_rev_m": 904.649,
+      "yr_2025_rev_m": 448.952,
+      "peak_2022_to_2025_rev_change_pct": -50.373,
+      "yr_2025_op_margin_pct": -4.312
+    }
+  },
+  "calibrated_regimes": {
+    "era_2014_2019_subsidy": {
+      "implicit_subsidy_rate": 0.417,
+      "free_reach_throttle": 0.1,
+      "boost_price_index": 1.0,
+      "action_cost_multiplier": 1.0
+    },
+    "era_2020_2026_squeeze": {
+      "implicit_subsidy_rate": 0.0,
+      "free_reach_throttle": {
+        "low": 0.4,
+        "central": 0.6,
+        "high": 0.75
+      },
+      "boost_price_index": {
+        "low": 1.75,
+        "central": 2.5,
+        "high": 3.5
+      },
+      "action_cost_multiplier": {
+        "low": 0.03,
+        "central": 0.08,
+        "high": 0.18
+      }
+    },
+    "mtch_sm_era2_to_era1_ratio": 0.5835
+  }
+}
