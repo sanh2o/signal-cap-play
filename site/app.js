@@ -22,6 +22,7 @@
 
   const state = {
     data: null,
+    guideTrack: "hiring",
     briefTrack: "hiring",
     briefMetric: "total_net_welfare",
     ymmvTrack: "hiring",
@@ -92,10 +93,100 @@
   }
 
   function renderActiveCharts(tabId) {
-    if (tabId === "tab-brief") renderBrief();
+    if (tabId === "tab-guide") renderGuide();
+    else if (tabId === "tab-brief") renderBrief();
     else if (tabId === "tab-ymmv") renderYmmv();
     else if (tabId === "tab-sec") renderSec();
     else if (tabId === "tab-pareto") renderPareto();
+  }
+
+  // ---------- CHAPTER 0: PLAIN-ENGLISH GUIDE ----------
+  function renderGuide() {
+    const d = state.data;
+    const tr = state.guideTrack;
+    const g3 = d.g3_equilibria.central[tr].solvers.damped_ibr;
+    const td = d.g4_exploratory.tracks[tr];
+    const m1 = g3.M1_baseline_unlimited;
+    const m6 = g3.M6_batch_gs_tokens;
+    const rk = td.recommended_kstar;
+
+    const kLbl = rk.signal_cap_k === null ? "Unlimited" : `k=${rk.signal_cap_k}`;
+    const slaLbl = rk.sla_refund_fraction > 0 ? " + reply refund" : "";
+    const welfarePct = (obj) => ((obj.total_net_welfare - m1.total_net_welfare) / Math.max(1e-6, Math.abs(m1.total_net_welfare))) * 100;
+
+    const worlds = [
+      { key: "m1", name: "Today (M1)", col: C.terra, backlog: m1.unscreened_backlog_share * 100, retain: 100.0, boostRel: 100.0, wDelta: 0.0, note: `Boost spend ${fmt(m1.total_boost_spend, 1)}` },
+      { key: "m6", name: "Strict 7-Cap (M6)", col: C.amber, backlog: m6.unscreened_backlog_share * 100, retain: (m6.n_matches / m1.n_matches) * 100, boostRel: 0.0, wDelta: welfarePct(m6), note: "Zero boost spend" },
+      { key: "rk", name: `Tailored (${kLbl}${slaLbl})`, col: C.teal, backlog: rk.unscreened_backlog_share * 100, retain: rk.match_retention_vs_m1 * 100, boostRel: 0.0, wDelta: welfarePct(rk), note: "Zero boost spend" },
+    ];
+
+    const panels = [
+      { title: "Unread Inbox Pile (%)", sub: "Lower is calmer", get: (w) => w.backlog, max: 100, fmtV: (v) => fmt(v, 0) + "%" },
+      { title: "Matches Kept vs. Today", sub: "Higher preserves matches", get: (w) => w.retain, max: 108, fmtV: (v) => fmt(v, 0) + "%" },
+      { title: "Paid-Boost Fees vs. Today", sub: "Lower keeps money", get: (w) => w.boostRel, max: 108, fmtV: (v) => fmt(v, 0) + "%" },
+    ];
+
+    const W = 960, H = 220;
+    const svg = makeSvg("chart-plain-compare", W, H);
+    const panelW = 290, gap = 30, leftPad = 14, topPad = 42, botPad = 36;
+    const chartH = H - topPad - botPad;
+
+    panels.forEach((p, idx) => {
+      const x0 = leftPad + idx * (panelW + gap);
+      svg.append("rect").attr("x", x0).attr("y", topPad).attr("width", panelW).attr("height", chartH).attr("fill", C.bgSoft).attr("stroke", C.grid).attr("stroke-width", 0.8);
+      svg.append("text").attr("x", x0).attr("y", 18).attr("font-family", "Georgia, serif").attr("font-size", 14).attr("font-weight", "bold").attr("fill", C.ink).text(p.title);
+      svg.append("text").attr("x", x0).attr("y", 34).attr("font-family", "monospace").attr("font-size", 10).attr("fill", C.muted).text(p.sub);
+
+      const bx = d3.scaleBand().domain(worlds.map((w) => w.name)).range([x0 + 18, x0 + panelW - 18]).padding(0.28);
+      const by = d3.scaleLinear().domain([0, p.max]).range([topPad + chartH - 8, topPad + 22]);
+
+      worlds.forEach((w) => {
+        const val = p.get(w);
+        const bh = Math.max(2, by(0) - by(val));
+        svg.append("rect")
+          .attr("x", bx(w.name))
+          .attr("y", by(val))
+          .attr("width", bx.bandwidth())
+          .attr("height", bh)
+          .attr("fill", w.col)
+          .on("mousemove", (evt) => {
+            showTip(evt, `${w.name} — ${tr === "hiring" ? "Job Hunting" : "Dating"}`, [
+              `Unread inbox pile: ${fmt(w.backlog, 1)}%`,
+              `Matches kept vs. today: ${fmt(w.retain, 1)}%`,
+              `Boost fees vs. today: ${fmt(w.boostRel, 0)}% (${w.note})`,
+              `User well-being change: ${fmtSigned(w.wDelta, 1)}%`,
+            ]);
+          })
+          .on("mouseleave", hideTip);
+
+        svg.append("text")
+          .attr("x", bx(w.name) + bx.bandwidth() / 2)
+          .attr("y", by(val) - 5)
+          .attr("text-anchor", "middle")
+          .attr("font-family", "monospace")
+          .attr("font-size", 11)
+          .attr("font-weight", "bold")
+          .attr("fill", C.ink)
+          .text(p.fmtV(val));
+
+        const shortLbl = w.key === "m1" ? "Today" : (w.key === "m6" ? "7-Cap" : kLbl);
+        svg.append("text")
+          .attr("x", bx(w.name) + bx.bandwidth() / 2)
+          .attr("y", topPad + chartH + 17)
+          .attr("text-anchor", "middle")
+          .attr("font-family", "sans-serif")
+          .attr("font-size", 11)
+          .attr("fill", C.ink)
+          .text(shortLbl);
+      });
+    });
+
+    const summaryEl = document.getElementById("guide-compare-summary");
+    if (tr === "hiring") {
+      summaryEl.textContent = `Job hunting (4 applicants per role): Today leaves ${fmt(m1.unscreened_backlog_share * 100, 0)}% of applications unread and charges ${fmt(m1.total_boost_spend, 1)} in boost fees. A strict 7-cap cuts unread mail to ${fmt(m6.unscreened_backlog_share * 100, 0)}% (still above our 50%-cut goal), while a tailored ${kLbl} free cap + batch matching keeps ${fmt(rk.match_retention_vs_m1 * 100, 1)}% of matches, cuts clutter to ${fmt(rk.unscreened_backlog_share * 100, 1)}%, and lifts user well-being ${fmtSigned(welfarePct(rk), 1)}% with zero boost fees.`;
+    } else {
+      summaryEl.textContent = `Dating & partner search (1-to-1 ratio, high personal chemistry): A strict 7-cap halves the unread pile (${fmt(m1.unscreened_backlog_share * 100, 0)}% → ${fmt(m6.unscreened_backlog_share * 100, 0)}%) but drops too many matches (${fmt(worlds[1].retain, 1)}% kept). Widening to ${kLbl} free tokens plus a 75% refund when someone replies promptly keeps ${fmt(rk.match_retention_vs_m1 * 100, 1)}% of matches, lowers clutter to ${fmt(rk.unscreened_backlog_share * 100, 1)}%, and lifts user well-being ${fmtSigned(welfarePct(rk), 1)}% with zero boost fees.`;
+    }
   }
 
   function makeSvg(containerId, w, h) {
@@ -542,6 +633,19 @@
     document.querySelectorAll(".tab-btn").forEach((b) => {
       b.addEventListener("click", () => setActiveTab(b.dataset.tab, true));
     });
+    document.querySelectorAll("[data-jump-tab]").forEach((b) => {
+      b.addEventListener("click", () => {
+        setActiveTab(b.dataset.jumpTab, true);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+    document.querySelectorAll("[data-guide-track]").forEach((b) => {
+      b.addEventListener("click", () => {
+        state.guideTrack = b.dataset.guideTrack;
+        document.querySelectorAll("[data-guide-track]").forEach((x) => x.classList.toggle("active", x === b));
+        renderGuide();
+      });
+    });
     document.querySelectorAll("[data-brief-track]").forEach((b) => {
       b.addEventListener("click", () => {
         state.briefTrack = b.dataset.briefTrack;
@@ -595,7 +699,7 @@
 
   bindControls();
   const initialHash = (window.location.hash || "").replace("#", "");
-  if (["tab-brief", "tab-ymmv", "tab-sec", "tab-pareto", "tab-paper"].includes(initialHash)) {
+  if (["tab-guide", "tab-brief", "tab-ymmv", "tab-sec", "tab-pareto", "tab-paper"].includes(initialHash)) {
     setActiveTab(initialHash, false);
   }
 
@@ -604,6 +708,7 @@
     .then((json) => {
       state.data = json;
       renderSources();
+      renderGuide();
       renderBrief();
       renderYmmv();
       renderSec();

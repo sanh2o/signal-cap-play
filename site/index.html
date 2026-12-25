@@ -28,22 +28,212 @@
 
   <nav class="tab-strip" aria-label="Observatory chapters">
     <div class="tab-strip-inner" role="tablist">
-      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-brief">1. Executive Brief &amp; H1–H3</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-ymmv">2. Micro-Segment &amp; YMMV Overlap</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-sec">3. SEC 10-K Era &amp; Boosts</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-pareto">4. Exploratory k* Pareto Lab</button>
-      <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-paper">5. Paper PDF &amp; Methods</button>
+      <button class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-guide">Start Here: Plain-English Guide</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-brief">1. Key Numbers &amp; Predictions</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-ymmv">2. Group Spread (YMMV)</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-sec">3. Company Filings &amp; Paid Boosts</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-pareto">4. Application-Cap Simulator</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="tab-paper">5. Full Paper &amp; Data</button>
     </div>
   </nav>
 
   <main class="container">
+    <!-- TAB 0: START HERE — PLAIN-ENGLISH GUIDE -->
+    <section id="tab-guide" class="tab-panel active" role="tabpanel">
+      <div class="chapter-header">
+        <div class="chapter-kicker">Start Here · 2-Minute Plain-English Guide · No Economics Degree Needed</div>
+        <h2>Why Online Job Hunting &amp; Dating Apps Feel Broken — And What Actually Helps</h2>
+        <p>This page explains what our computer simulation actually tested, what we got wrong, what held up in real public records, and why group averages never tell an individual person's whole story.</p>
+      </div>
+
+      <div class="story-lead">
+        <h3>The Everyday Problem, in 30 Seconds</h3>
+        <p>Imagine applying for a job or swiping on a dating app when sending a message takes almost zero effort. Because everyone can send far more applications or likes than any human recruiter or person can carefully read, inboxes flood. Recruiters and matches fall back on quick shortcuts — while US software job postings also dropped <strong>65%</strong> from their early-2022 peak.</p>
+        <p>At the same time, major platforms stopped spending as heavily on 2010s-style growth subsidies and leaned harder on paywalls and paid <strong>“boosts”</strong> that let users pay to jump near the top of the queue. We built a transparent simulation using <strong>15 official public datasets</strong> (zero private user data) to ask: <em>why does this feel like a treadmill, do paid boosts actually create more matches, and what simple rule change would make things fairer?</em></p>
+      </div>
+
+      <div class="card">
+        <div class="verdict-head">
+          <h3>3 Worlds at a Glance: Today’s App vs. Strict Cap vs. Tailored Cap</h3>
+          <span class="badge badge-exploratory">Interactive Plain-English Comparison</span>
+        </div>
+        <p class="card-note">Switch between job hunting and dating below. Notice why the <em>exact same</em> cap works poorly in one market and well in the other. Every bar comes straight from our live simulation output.</p>
+        <div class="control-strip">
+          <div class="ctrl-group">
+            <label>Compare Market</label>
+            <button class="seg-btn active" data-guide-track="hiring">Job Hunting (4 applicants per role)</button>
+            <button class="seg-btn" data-guide-track="partner">Dating &amp; Partner Search (1-to-1)</button>
+          </div>
+        </div>
+        <div id="chart-plain-compare" class="chart-wrap"></div>
+        <div class="legend-row">
+          <span class="legend-item"><span class="swatch terra"></span>Today’s Unlimited + Paid Boosts (M1)</span>
+          <span class="legend-item"><span class="swatch amber"></span>Too-Tight 7-Limit Guess (M6 — our failed prediction)</span>
+          <span class="legend-item"><span class="swatch teal"></span>Tailored Free Cap + Batch Matching (Exploratory k*)</span>
+        </div>
+        <p id="guide-compare-summary" class="guide-kpi-note"></p>
+      </div>
+
+      <h3 class="section-heading">Five Plain-English Takeaways</h3>
+      <div class="plain-grid-3">
+        <article class="finding-card terra">
+          <div class="finding-num">Finding 1 · Paid Priority</div>
+          <h4>Paid “boosts” mostly cancel each other out</h4>
+          <p>When one person stands on tiptoes at a concert, they see better. When everyone buys platform shoes, the crowd just pays extra for the same view. In our model, paid boosts lifted total matches by less than half a percent while extracting steady fees.</p>
+          <div class="finding-stat">Total match lift: +0.17% (jobs) · +0.37% (dating)</div>
+        </article>
+
+        <article class="finding-card amber">
+          <div class="finding-num">Finding 2 · Honesty Check</div>
+          <h4>We locked 3 predictions before running — all 3 failed</h4>
+          <p>Before touching the simulator, we wrote down 3 strict predictions so we could not move the goalposts later. All 3 missed in useful ways: (1) cheap applying saves click-effort if recruiter burnout is omitted; (2) rational people in tougher spots actually bought <em>fewer</em> boosts when odds were clear; (3) a single cap of 7 was too tight for dating.</p>
+          <div class="finding-stat">Locked predictions passed: 0 of 3 (kept verbatim)</div>
+        </article>
+
+        <article class="finding-card">
+          <div class="finding-num">Finding 3 · Better Rules</div>
+          <h4>Job hunting &amp; dating need different “speed limits”</h4>
+          <p>In follow-up tests, replacing paid boosts with equal, <strong>non-buyable</strong> free tokens helped both markets — as long as the budget matched the crowd ratio. A crowded 4-to-1 job market did well around <strong>15 tokens</strong> with batch matching. Balanced 1-to-1 dating needed about <strong>20 tokens plus a 75% refund</strong> whenever someone replies promptly (to discourage ghosting).</p>
+          <div class="finding-stat">Matches kept: 94% (jobs) · 93% (dating) · $0 boost spend</div>
+        </article>
+
+        <article class="finding-card indigo">
+          <div class="finding-num">Finding 4 · Real Company Filings</div>
+          <h4>Public SEC reports confirm the post-2020 squeeze</h4>
+          <p>Audited annual filings show platforms stopped spending as large a share of revenue on growth marketing after 2019 and pivoted toward profit margins. Match Group’s marketing share fell from 30.0% to 17.5% of sales, Bumble’s fell from 29.2% to 17.1%, Upwork’s profit margin swung up 31.4 points, and ZipRecruiter’s revenue dropped by half from its 2022 peak.</p>
+          <div class="finding-stat">Match Group S&amp;M/Rev: 30.0% → 17.5% (−12.5 pp)</div>
+        </article>
+
+        <article class="finding-card sage">
+          <div class="finding-num">Finding 5 · Individual Reality</div>
+          <h4>Averages are NOT destiny — 68% is unpredictable chemistry</h4>
+          <p>In 8,006 real speed-dating meetings from a classic peer-reviewed study, paper traits explained less than one-third of who said “yes.” Over two-thirds (<strong>68.4%</strong>) came down to unmeasurable two-way chemistry. Even in our simulation, the top quarter of people in a tougher group consistently fared better than the bottom quarter in an easier group in the same city or field.</p>
+          <div class="finding-stat">Unexplained chemistry: 68.4% (Your Mileage May Vary)</div>
+        </article>
+
+        <article class="finding-card">
+          <div class="finding-num">Bonus Check · Hidden Odds</div>
+          <h4>When do disadvantaged users actually overspend?</h4>
+          <p>When simulated people could see their true odds, disadvantaged groups bought <em>fewer</em> boosts because the payoff looked weaker. Even when we hid segment-level odds behind a single market-wide average and doubled how strong people <em>thought</em> boosts were, spending ratio jumped from 0.28× to 1.10× in hiring — still below 1.25×. Heavy overspending needs targeted hype, not just optimism.</p>
+          <div class="finding-stat">Hiring spend ratio: 0.28× (clear odds) → 1.10× (hidden)</div>
+        </article>
+      </div>
+
+      <h3 class="section-heading">How We Built This (4-Step Methodology, Zero Private User Data)</h3>
+      <div class="plain-grid-2">
+        <div class="step-card">
+          <div class="step-tag">Step 1 · Only Official Public Data</div>
+          <h4>No scraped profiles, no private accounts, no blog folklore</h4>
+          <p>We used <strong>15 SHA-256-verified public datasets</strong>: US Census numbers across 29 major metro areas (ages, education, marital status, occupation, visa/citizenship shares), Federal Reserve job-posting counts, audited SEC 10-K filings for 4 public matching companies, and Columbia University’s published speed-dating dataset (8,006 complete pairs). Unarchived 2010s dating-blog posts were deliberately left out.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-tag">Step 2 · Realistic Local Micro-Groups</div>
+          <h4>Modeling real local crowds instead of one “average person”</h4>
+          <p>Rather than treating the entire US as one giant pile, we balanced statistical tables into <strong>6,480 job-seeker groups</strong> (city, field, seniority, degree tier, visa need) and <strong>10,500 dating groups</strong> (city, sex, age, origin, education/income tier, relationship goal). Crucially, every person inside a group also gets random individual taste and chemistry so results show wide <em>spreads</em>, not stereotypes.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-tag">Step 3 · Adaptive “Self-Play” Checked 3 Ways</div>
+          <h4>Simulated people react to the rules until nobody can do better</h4>
+          <p>If an app makes applying free or sells boosts, real people adapt. Our simulator lets applicants, recruiters, and daters repeatedly adjust how picky they are and whether to buy boosts until the whole market settles down. To avoid coding quirks, we checked key answers with <strong>3 completely different math solvers</strong> plus 64 stress-test parameter combinations.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-tag">Step 4 · Locked Predictions &amp; Clear Limitations</div>
+          <h4>What this model does — and does NOT — capture</h4>
+          <p>Our 3 main predictions were frozen with a cryptographic fingerprint (<code>prereg-v1</code>) <em>before</em> running the game, and every miss is shown honestly. Later tests of wider token caps are labeled <strong>EXPLORATORY</strong>. Real-world limits we omit: offline referrals and friends-of-friends, recruiter fatigue/burnout cost, multi-month learning, and a Census limitation that bundles Asian-alone marital status together.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Plain-English Jargon Translator</h3>
+        <p class="card-note">Technical words used in the charts and working paper, translated into everyday language.</p>
+        <div class="table-scroll">
+          <table class="glossary-table">
+            <thead>
+              <tr>
+                <th>Term in Charts / Paper</th>
+                <th>Everyday Meaning</th>
+                <th>Why It Matters Here</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Micro-segment</td>
+                <td>A specific local group</td>
+                <td>Comparing e.g. Austin vs. NYC or visa-required vs. citizen roles instead of one fuzzy national average.</td>
+              </tr>
+              <tr>
+                <td>Unscreened Backlog</td>
+                <td>Unread inbox pile</td>
+                <td>The share of sent applications or likes that sit past a reviewer’s top attention limit and never get looked at.</td>
+              </tr>
+              <tr>
+                <td>Bayesian SNR</td>
+                <td>Signal-to-noise clarity</td>
+                <td>How well a single message proves genuine interest. When everyone sends 40+ messages, one message means less.</td>
+              </tr>
+              <tr>
+                <td>Net Seeker Welfare</td>
+                <td>Overall user well-being</td>
+                <td>Value of matches gained minus click/time effort and money spent on boosts (excludes recruiter burnout cost).</td>
+              </tr>
+              <tr>
+                <td>P10 / P25 / P50 / P75 / P90</td>
+                <td>Outcome ladder from 10th to 90th percentile</td>
+                <td>Shows the realistic range inside a group: P50 is the typical middle person; P25–P75 (IQR) is the middle half.</td>
+              </tr>
+              <tr>
+                <td>Preregistered (prereg-v1)</td>
+                <td>Locked-in prediction before testing</td>
+                <td>Like sealing predictions in an envelope before opening the results, so we can’t cherry-pick after seeing the data.</td>
+              </tr>
+              <tr>
+                <td>FALSIFIED</td>
+                <td>Our prediction missed its bar</td>
+                <td>A healthy scientific outcome — it reveals what actually drove the market instead of forcing our first guess to fit.</td>
+              </tr>
+              <tr>
+                <td>EXPLORATORY</td>
+                <td>Follow-up search after seeing results</td>
+                <td>Clearly separated from locked predictions so readers know which ideas were inspired by the first round of surprises.</td>
+              </tr>
+              <tr>
+                <td>IBR / QRE / MW &amp; ε-Nash</td>
+                <td>Three math checks &amp; “settle-down error”</td>
+                <td>Three independent solvers checking whether simulated people agree on a stable balance (ε under ~1% means tightly settled).</td>
+              </tr>
+              <tr>
+                <td>Batch Gale-Shapley &amp; SLA</td>
+                <td>Grouped matching rounds &amp; reply refunds</td>
+                <td>Matching in organized rounds instead of first-come rushes, plus refunding 75% of a token when you get a timely reply.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="callout-teal">
+        <strong>Ready to explore the interactive charts?</strong> Jump straight to any chapter below — every tab opens with a one-line plain-English summary.
+        <div class="jump-row">
+          <button class="jump-btn" data-jump-tab="tab-pareto">Try the Application-Cap Simulator →</button>
+          <button class="jump-btn secondary" data-jump-tab="tab-ymmv">Explore Group Spread (YMMV)</button>
+          <button class="jump-btn secondary" data-jump-tab="tab-sec">See SEC Company Filings</button>
+          <button class="jump-btn secondary" data-jump-tab="tab-brief">Inspect Locked Predictions</button>
+          <button class="jump-btn secondary" data-jump-tab="tab-paper">Read Full 7-Page PDF</button>
+        </div>
+      </div>
+    </section>
+
     <!-- TAB 1: EXECUTIVE BRIEF & PREREGISTERED FALSIFICATION LEDGER -->
-    <section id="tab-brief" class="tab-panel active" role="tabpanel">
+    <section id="tab-brief" class="tab-panel" role="tabpanel">
       <div class="chapter-header">
         <div class="chapter-kicker">Chapter I · Short-Equivalent Read &amp; Frozen prereg-v1 Verdicts</div>
         <h2>Congestion Collapse, Paid-Boost Cancellation &amp; Honest Falsifications</h2>
         <p>Evaluating two-sided matching across finely subdivided US micro-segments (<strong>6,480 × 540</strong> Hiring cells; <strong>10,500</strong> Partner-Search cells) calibrated to 15 official public datasets. Under frozen <code>PREREG_V1.md</code> (tag <code>prereg-v1</code>), all three preregistered hypotheses were honestly evaluated as <strong>FALSIFIED</strong> — revealing richer structural economics than our initial conjectures.</p>
       </div>
+      <div class="plain-banner"><strong>In Plain English:</strong> This tab shows the exact scoreboard for the 3 predictions we locked in advance before running our simulation — and checks that 3 completely different math methods get nearly identical answers.</div>
 
       <div id="kpi-strip" class="kpi-grid"></div>
 
@@ -58,12 +248,12 @@
         <div class="ctrl-group">
           <label>Metric</label>
           <select id="brief-metric" class="ctrl-select">
-            <option value="total_net_welfare">Total Net Seeker Welfare</option>
-            <option value="unscreened_backlog_share">Unscreened Backlog Share (%)</option>
-            <option value="bayesian_snr">Bayesian Signal-to-Noise (SNR)</option>
-            <option value="match_rate">Match Rate (%)</option>
-            <option value="total_boost_spend">Total Paid-Boost Spend</option>
-            <option value="mean_outbound_signals">Mean Outbound Signals / Seeker</option>
+            <option value="total_net_welfare">Total Net Seeker Welfare (overall user well-being)</option>
+            <option value="unscreened_backlog_share">Unscreened Backlog Share (unread inbox %)</option>
+            <option value="bayesian_snr">Bayesian Signal-to-Noise (message clarity)</option>
+            <option value="match_rate">Match Rate (% matched)</option>
+            <option value="total_boost_spend">Total Paid-Boost Spend (fees paid)</option>
+            <option value="mean_outbound_signals">Mean Outbound Signals / Seeker (apps or likes sent)</option>
           </select>
         </div>
       </div>
@@ -109,6 +299,7 @@
         <h2>Within-Segment Net Utility Overlap &amp; Empirical Latent Variance</h2>
         <p>Individual matching outcomes exhibit wide horizontal dispersion. In <code>SpeedDating.arff</code> (Fisman et al. QJE 2006, <code>N = 8,006</code> complete pairs), observable traits explain only <code>McFadden R² = 0.182</code> — leaving <strong>68.4% unexplained idiosyncratic chemistry</strong> (<code>σ_ymmv = 0.378</code>). Range bars below show <code>P10–P90</code> whiskers, <code>P25–P75</code> IQR boxes, and <code>P50</code> medians across micro-segments.</p>
       </div>
+      <div class="plain-banner"><strong>In Plain English:</strong> Each horizontal bar is one group’s typical spread of outcomes — from a tough draw (left end) to a strong draw (right end). Because bars overlap widely, a group average never tells what happens to one individual.</div>
 
       <div class="control-strip">
         <div class="ctrl-group">
@@ -163,6 +354,7 @@
         <h2>Implicit-Subsidy Withdrawal &amp; When Paid Boosts Turn Regressive</h2>
         <p>Two-CIK standalone <code>MTCH</code> SEC EDGAR 10-K stitch (<code>0.000000%</code> overlap difference in 2018 &amp; 2019) documents <code>S&amp;M / Revenue</code> falling <strong>30.0% → 17.5% (−12.5 pp)</strong>. In Gate G3, rational squeezed seekers spent <em>less</em> on boosts (<code>H2b</code> failed). Use the exploratory slider below to test when perceived boost efficacy or pooled-odds opacity flips overspending above <code>1.25×</code>.</p>
       </div>
+      <div class="plain-banner"><strong>In Plain English:</strong> Real public financial reports show companies cutting growth-era marketing after 2019 while software job openings shrank by 65%. The slider at the bottom asks: do people in tougher spots overspend on boosts if they overestimate how well boosts work?</div>
 
       <div class="grid-2">
         <div class="card compact">
@@ -215,6 +407,7 @@
         <h2>Interactive k-Token Cap &amp; Clearing-Rule Pareto Frontier</h2>
         <p>Frozen <code>PREREG_V1</code> tested only <code>k = 7</code> (<code>H3 = FALSIFIED</code>). This explicitly exploratory post-G3 sweep maps 48 non-purchasable <code>k</code>-token designs per track (<code>k ∈ {2..35, ∞}</code> × Reply-SLA Refund × Clearing Rule), showing why <code>4:1</code> vertical Hiring and <code>1:1</code> horizontal Partner Search require distinct <code>k*</code> budgets.</p>
       </div>
+      <div class="plain-banner"><strong>In Plain English:</strong> Drag the token slider to test a “speed limit” on how many free, non-buyable applications or likes each person gets per round. Too low loses real matches; too high floods inboxes again. Look for the sweet spot (amber dot) that keeps over 90% of matches while cutting clutter.</div>
 
       <div class="control-strip">
         <div class="ctrl-group">
@@ -274,6 +467,7 @@
         <h2>Working Paper, 15 SHA-256 Datasets &amp; Transparent Caveats</h2>
         <p>Every model parameter traces to a SHA-256-verified public aggregate dataset. Unarchived blog commentary and private user records are strictly excluded. All Gate G3 falsifications and Census proxy limitations are preserved verbatim.</p>
       </div>
+      <div class="plain-banner"><strong>In Plain English:</strong> Want the full technical details, equations, and proof that we only used public datasets? Read the 7-page PDF below or check the exact list of 15 source files and digital fingerprints (SHA-256).</div>
 
       <div class="card">
         <div class="verdict-head">

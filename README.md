@@ -10,6 +10,23 @@
 
 ---
 
+## In Plain English: What We Found & How It Works
+
+**The everyday question:** When applying for jobs or swiping on dating apps becomes nearly effortless — and platforms pull back 2010s growth spending in favor of paywalls and paid "boosts" — do boosts actually create more matches, and what simple rule change helps?
+
+- **How we tested it (zero private user data):** We combined 15 official public datasets (US Census across 29 metros, Federal Reserve job postings, audited SEC `10-K` filings for Match Group, Bumble, Upwork, and ZipRecruiter, and Columbia's 8,006-pair speed-dating study — leaving out unarchived blog posts), built finely subdivided local groups, let simulated people adapt to the rules ("self-play"), and checked every key answer with 3 independent math solvers.
+- **Paid boosts mostly cancel out:** Total matches rose only **`+0.17%`** (jobs) and **`+0.37%`** (dating) despite steady boost fees — like everyone standing on tiptoes at a concert.
+- **We locked 3 predictions first — and all 3 failed honestly (`FALSIFIED`):**
+  1. Cheaper applying *did* flood inboxes (`81%` / `70%` unread) and blur message clarity, **but** applicant well-being still rose when recruiter burnout cost wasn't subtracted (`H1`).
+  2. When odds were transparent, people in tougher spots rationally bought *fewer* boosts (`0.28×` / `0.79×`) instead of overspending (`H2`); even hiding segment odds behind averages + `2×` optimism only moved hiring spend ratio to `1.10×`.
+  3. A single cap of `7` free messages worked poorly for dating — keeping only `76.5%` of matches (`H3`).
+- **Tailored "speed limits" work much better (exploratory follow-up):** Replacing paid boosts with equal, non-buyable free tokens kept over `92%` of matches while cutting clutter and lifting user well-being — around **`15` tokens + batch matching** for crowded `4:1` job hunting (`94.2%` kept, `+12.9%` well-being) and **`20` tokens + `75%` reply refund** for `1:1` dating (`92.8%` kept, `+7.0%` well-being, zero boost fees).
+- **Averages are not destiny (`YMMV`):** In 8,006 real speed-dating meetings, observable traits explained under one-third of choices; **`68.4%`** was unpredictable two-way human chemistry.
+
+> **New to economics or game theory?** Open the **[Start Here: Plain-English Guide](https://sanh2o.github.io/signal-cap-play/#tab-guide)** on the live site for a 2-minute walkthrough, an interactive 3-world visual comparison, and a plain-English jargon translator.
+
+---
+
 ## Empirical Calibration Anchors (15/15 SHA-256 Official Public Datasets)
 
 - **`68.4%` Unexplained `YMMV` Latent Variance:** Bilateral logit fit on Fisman et al. (QJE 2006) OpenML `40536` `SpeedDating.arff` (`N = 8,006` complete pairs) yields `McFadden R² = 0.182` (`σ_ymmv = 0.378`). Unarchived 2014–2016 dating-app blog commentary is excluded from core calibration.

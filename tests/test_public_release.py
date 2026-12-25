@@ -76,6 +76,7 @@ def test_pdfs_and_aggregate_csv_counts() -> None:
 
 def test_static_site_csp_and_bundle() -> None:
     html = (ROOT / "site" / "index.html").read_text(encoding="utf-8")
+    assert 'id="tab-guide"' in html and "Plain-English Guide" in html
     scripts = re.findall(r"<script\b[^>]*>", html, flags=re.I)
     assert scripts == ['<script src="vendor/d3.v7.min.js">', '<script src="app.js">']
     assert not re.search(r"\son[a-z]+=", html, flags=re.I)
